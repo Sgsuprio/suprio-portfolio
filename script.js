@@ -220,3 +220,12 @@ if (backToTop) {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 }
+
+// Spotlight follow on project buttons
+document.querySelectorAll('.project-btn').forEach(function(el){
+  el.addEventListener('pointermove',function(e){
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});

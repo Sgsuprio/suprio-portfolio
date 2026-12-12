@@ -1180,3 +1180,21 @@ button:focus-visible{
     .preloader{animation:none;}
     *{scroll-behavior:auto;}
 }
+
+/* Button micro-interactions (reel-inspired, existing colours kept) */
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:var(--blue);border-radius:999px;transition:height .45s ease;z-index:-1}
+.btn-primary:hover{background:#000}
+.btn-primary:hover::before,.btn-primary:active::before{height:100%}
+.btn-primary .btn-arrow{transition:transform .35s ease,background .35s ease}
+.btn-primary:hover .btn-arrow{transform:translateX(4px) scale(1.12)}
+.btn-primary:active{transform:translateY(2px) scale(.98)}
+.status-pill,.menu-pill,.project-btn{position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.status-pill:hover,.menu-pill:hover,.project-btn:hover{transform:translateY(-3px) scale(1.04)}
+.status-pill:active,.menu-pill:active,.project-btn:active{transform:translateY(1px) scale(.97)}
+.project-btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.project-btn:hover::after{opacity:1}
+#backToTop{transition:transform .3s ease}
+#backToTop:hover{transform:translateY(-4px) scale(1.08)}
+#backToTop:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.btn-primary::before,.btn-primary .btn-arrow,.status-pill,.menu-pill,.project-btn,#backToTop{transition:none}}
