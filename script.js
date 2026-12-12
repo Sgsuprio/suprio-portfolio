@@ -220,6 +220,3 @@ if (backToTop) {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 }
-
-// Reel countdown 4..1 loop
-(function(){var el=document.getElementById('reelCount');if(!el)return;var n=4;setInterval(function(){n=n<=1?4:n-1;el.textContent=n;},1000);})();
