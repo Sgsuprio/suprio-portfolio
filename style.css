@@ -1209,3 +1209,9 @@ button:focus-visible{
 .menu-links a:hover::before,.menu-links a:focus::before{transform:translateY(-50%) scaleY(1)}
 .menu-resume{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35);border-radius:14px;backdrop-filter:blur(8px)}
 .menu-socials{border-top:1px solid rgba(255,255,255,.25)}
+
+/* Remove blue tap highlight on mobile */
+*{-webkit-tap-highlight-color:transparent}
+a,button{-webkit-tap-highlight-color:transparent;outline:none}
+a:focus,button:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
